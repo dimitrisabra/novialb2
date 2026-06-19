@@ -1,0 +1,326 @@
+/* ==========================================================================
+   NOVIA — Modern UI/UX Refresh (visual-only override)
+   Targets the existing WoodMart + WooCommerce + Elementor markup.
+   No content, product, price, image or structural changes — styling only.
+   ========================================================================== */
+
+:root {
+  --nv-purple: rgb(76, 40, 115);
+  --nv-purple-deep: rgb(58, 30, 90);
+  --nv-purple-soft: rgba(76, 40, 115, 0.08);
+  --nv-purple-line: rgba(76, 40, 115, 0.16);
+  --nv-ink: #2a2330;
+  --nv-muted: #6f6878;
+  --nv-cream: #faf8f5;
+  --nv-card: #ffffff;
+  --nv-border: rgba(42, 35, 48, 0.08);
+  --nv-shadow-sm: 0 1px 2px rgba(42, 35, 48, 0.04), 0 4px 14px rgba(42, 35, 48, 0.05);
+  --nv-shadow-md: 0 6px 18px rgba(42, 35, 48, 0.08), 0 16px 40px rgba(76, 40, 115, 0.08);
+  --nv-shadow-lg: 0 12px 28px rgba(42, 35, 48, 0.10), 0 28px 60px rgba(76, 40, 115, 0.12);
+  --nv-radius: 16px;
+  --nv-radius-sm: 12px;
+  --nv-ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* ---- Global polish -------------------------------------------------------- */
+html { scroll-behavior: smooth; }
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: var(--nv-ink);
+}
+
+/* selection accent */
+::selection { background: rgba(76, 40, 115, 0.18); }
+
+/* refined headings rhythm */
+h1, h2, h3, h4, .elementor-heading-title, .wd-entities-title {
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+}
+
+/* generous, consistent section breathing room */
+.wd-section-content,
+.elementor-section,
+.e-con > .e-con-inner { transition: none; }
+
+/* ---- Buttons -------------------------------------------------------------- */
+.btn,
+.button,
+.elementor-button,
+.single_add_to_cart_button,
+.wd-add-btn > a,
+.add_to_cart_button,
+button.wd-cart-btn,
+.wc-proceed-to-checkout .checkout-button,
+input[type="submit"] {
+  border-radius: 999px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em !important;
+  transition: transform 0.35s var(--nv-ease), box-shadow 0.35s var(--nv-ease),
+    background-color 0.35s var(--nv-ease), color 0.35s var(--nv-ease),
+    border-color 0.35s var(--nv-ease) !important;
+  will-change: transform;
+}
+
+.btn:hover,
+.button:hover,
+.elementor-button:hover,
+.single_add_to_cart_button:hover,
+.add_to_cart_button:hover,
+.wc-proceed-to-checkout .checkout-button:hover,
+input[type="submit"]:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--nv-shadow-md) !important;
+}
+
+.btn:active,
+.button:active,
+.elementor-button:active { transform: translateY(0); }
+
+/* primary CTA shadow tint */
+.elementor-button[class*="primary"]:hover,
+.single_add_to_cart_button:hover {
+  box-shadow: 0 10px 24px rgba(76, 40, 115, 0.28) !important;
+}
+
+/* ---- Header --------------------------------------------------------------- */
+.whb-header { transition: box-shadow 0.3s var(--nv-ease), background-color 0.3s var(--nv-ease); }
+
+.whb-sticky-real.whb-scroll-stick .whb-sticky-row,
+.whb-sticked .whb-sticky-row {
+  box-shadow: 0 6px 24px rgba(42, 35, 48, 0.12);
+  backdrop-filter: saturate(1.1);
+}
+
+/* nav links: smoother underline/hover */
+.woodmart-nav .menu-item > a .nav-link-text { transition: color 0.3s var(--nv-ease); }
+.woodmart-nav.wd-style-underline .menu-item > a:after { transition: transform 0.35s var(--nv-ease) !important; }
+
+/* header tool icons hover lift */
+.wd-tools-element .wd-tools-icon,
+.wd-header-cart .cart-widget-opener,
+.wd-header-my-account a { transition: transform 0.3s var(--nv-ease), opacity 0.3s var(--nv-ease); }
+.wd-tools-element:hover .wd-tools-icon { transform: translateY(-1px); }
+
+/* cart counter badge polish */
+.wd-cart-number {
+  font-weight: 700;
+  box-shadow: 0 2px 6px rgba(76, 40, 115, 0.4);
+}
+
+/* ---- Product cards -------------------------------------------------------- */
+.products.wd-products .product-grid-item,
+.wd-products .product-grid-item {
+  border-radius: var(--nv-radius) !important;
+  background: var(--nv-card);
+  overflow: hidden;
+  box-shadow: var(--nv-shadow-sm);
+  border: 1px solid var(--nv-border);
+  transition: transform 0.4s var(--nv-ease), box-shadow 0.4s var(--nv-ease),
+    border-color 0.4s var(--nv-ease) !important;
+}
+
+.products.wd-products .product-grid-item:hover,
+.wd-products .product-grid-item:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--nv-shadow-lg);
+  border-color: var(--nv-purple-line);
+}
+
+/* keep inner spacing tidy */
+.product-grid-item .product-element-bottom,
+.product-grid-item .wd-product-detail { padding: 16px 18px 20px !important; }
+
+/* image area: rounded top, smooth zoom on hover */
+.product-grid-item .product-element-top {
+  border-radius: 0 !important;
+  overflow: hidden;
+}
+.product-grid-item .product-image-link,
+.product-grid-item .product-image-link img,
+.product-grid-item .attachment-woocommerce_thumbnail {
+  transition: transform 0.7s var(--nv-ease) !important;
+  display: block;
+}
+.product-grid-item:hover .product-image-link img,
+.product-grid-item:hover .attachment-woocommerce_thumbnail {
+  transform: scale(1.06);
+}
+
+/* product title */
+.product-grid-item .wd-entities-title { margin-bottom: 6px !important; }
+.product-grid-item .wd-entities-title a {
+  font-weight: 600;
+  color: var(--nv-ink);
+  transition: color 0.3s var(--nv-ease);
+}
+.product-grid-item:hover .wd-entities-title a { color: var(--nv-purple); }
+
+/* price */
+.product-grid-item .price,
+.product-grid-item .price .woocommerce-Price-amount {
+  color: var(--nv-purple) !important;
+  font-weight: 700 !important;
+}
+.product-grid-item .price del,
+.product-grid-item .price del .woocommerce-Price-amount {
+  color: var(--nv-muted) !important;
+  font-weight: 500 !important;
+  opacity: 0.7;
+}
+
+/* labels (NEW / HOT / -13%) */
+.product-labels .product-label {
+  border-radius: 999px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em;
+  box-shadow: 0 4px 12px rgba(42, 35, 48, 0.18);
+  backdrop-filter: blur(2px);
+}
+.product-labels .product-label.onsale { background: var(--nv-purple) !important; }
+
+/* action buttons (wishlist / quick view) reveal smoothly */
+.wd-action-btn,
+.wd-buttons { transition: opacity 0.35s var(--nv-ease), transform 0.35s var(--nv-ease) !important; }
+.wd-action-btn .wd-tools-icon:hover { color: var(--nv-purple); }
+
+/* add-to-cart inside card */
+.product-grid-item .wd-add-btn > a {
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+/* ---- Shop toolbar (Show / sorting) --------------------------------------- */
+.wd-shop-tools,
+.woocommerce-ordering select,
+.wd-products-per-page {
+  border-radius: 10px;
+}
+.woocommerce-ordering .orderby,
+.orderby {
+  border: 1px solid var(--nv-border) !important;
+  border-radius: 10px !important;
+  padding: 8px 14px !important;
+  transition: border-color 0.3s var(--nv-ease), box-shadow 0.3s var(--nv-ease);
+}
+.woocommerce-ordering .orderby:focus,
+.orderby:hover { border-color: var(--nv-purple-line) !important; }
+
+/* page title / breadcrumbs spacing */
+.wd-page-title .title { letter-spacing: 0.01em; }
+.woocommerce-breadcrumb,
+.wd-breadcrumbs { color: var(--nv-muted); }
+
+/* ---- Forms & inputs ------------------------------------------------------- */
+input[type="text"],
+input[type="email"],
+input[type="search"],
+input[type="password"],
+input[type="tel"],
+input[type="number"],
+textarea,
+select,
+.wd-search-form input {
+  border-radius: 12px !important;
+  border: 1px solid var(--nv-border) !important;
+  transition: border-color 0.3s var(--nv-ease), box-shadow 0.3s var(--nv-ease) !important;
+}
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="search"]:focus,
+input[type="password"]:focus,
+input[type="tel"]:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--nv-purple-line) !important;
+  box-shadow: 0 0 0 4px var(--nv-purple-soft) !important;
+  outline: none !important;
+}
+
+/* ---- FAQ / Accordion ------------------------------------------------------ */
+.wd-accordion-item {
+  border: 1px solid var(--nv-border) !important;
+  border-radius: 14px !important;
+  margin-bottom: 12px !important;
+  background: var(--nv-card);
+  overflow: hidden;
+  transition: box-shadow 0.3s var(--nv-ease), border-color 0.3s var(--nv-ease);
+}
+.wd-accordion-item:hover { box-shadow: var(--nv-shadow-sm); border-color: var(--nv-purple-line) !important; }
+.wd-accordion-title {
+  padding: 16px 20px !important;
+  font-weight: 600 !important;
+  transition: color 0.3s var(--nv-ease);
+}
+.wd-accordion-item.wd-active .wd-accordion-title { color: var(--nv-purple); }
+.wd-accordion-content { padding: 0 20px 18px !important; color: var(--nv-muted); }
+
+/* ---- Newsletter ----------------------------------------------------------- */
+.mc4wp-form input[type="email"],
+.wd-footer input[type="email"] {
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.12) !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  color: #fff !important;
+}
+.mc4wp-form input[type="email"]::placeholder { color: rgba(255, 255, 255, 0.7) !important; }
+
+/* ---- Cards on category / banner reveal ----------------------------------- */
+.promo-banner,
+.banner-image { transition: transform 0.6s var(--nv-ease), box-shadow 0.4s var(--nv-ease); }
+.wd-carousel-item .promo-banner { border-radius: var(--nv-radius); overflow: hidden; }
+.banner-hover-zoom:hover .banner-image { transform: scale(1.05); }
+
+/* ---- Cart & Checkout tables ---------------------------------------------- */
+.woocommerce-cart-form table.shop_table,
+.woocommerce-checkout .shop_table,
+.cart-collaterals .cart_totals table {
+  border-radius: var(--nv-radius-sm) !important;
+  overflow: hidden;
+  border: 1px solid var(--nv-border) !important;
+  box-shadow: var(--nv-shadow-sm);
+}
+.cart_totals,
+.woocommerce-checkout #order_review {
+  border-radius: var(--nv-radius-sm);
+}
+.woocommerce-checkout #payment {
+  border-radius: var(--nv-radius-sm) !important;
+}
+
+/* quantity stepper */
+.quantity, .wd-quantity {
+  border-radius: 999px !important;
+  overflow: hidden;
+}
+
+/* ---- Links accent --------------------------------------------------------- */
+a { transition: color 0.25s var(--nv-ease); }
+
+/* ---- Cookies / WhatsApp floating polish ---------------------------------- */
+.wd-cookies-popup,
+.wd-cookies-inner {
+  border-radius: 14px !important;
+  box-shadow: var(--nv-shadow-md) !important;
+}
+
+/* ---- Subtle entrance for product grid ------------------------------------ */
+@media (prefers-reduced-motion: no-preference) {
+  .wd-products .product-grid-item {
+    animation: nvFadeUp 0.5s var(--nv-ease) both;
+  }
+  @keyframes nvFadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+/* ---- Mobile responsiveness tweaks ---------------------------------------- */
+@media (max-width: 768px) {
+  .product-grid-item .product-element-bottom,
+  .product-grid-item .wd-product-detail { padding: 12px 14px 16px !important; }
+  .wd-accordion-title { padding: 14px 16px !important; }
+  .product-grid-item:hover { transform: translateY(-3px); }
+}
